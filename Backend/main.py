@@ -2,6 +2,10 @@ from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 import asyncio
 import os
+import sys
+
+# Ensure Backend directory is in sys.path when running uvicorn from root
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from database import Base, engine
 from routers.auth import router as auth_router
