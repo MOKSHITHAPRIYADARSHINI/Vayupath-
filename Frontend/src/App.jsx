@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "./config/api";
 import React, { useState } from "react";
 import {
   BrowserRouter,
@@ -118,7 +119,7 @@ function FeedbackWidget() {
       headers["Authorization"] = `Bearer ${token}`;
     }
 
-    fetch("http://localhost:8000/api/feedback", {
+    fetch(`${API_BASE_URL}/api/feedback`, {
       method: "POST",
       headers,
       body: JSON.stringify({ rating, category, comments })

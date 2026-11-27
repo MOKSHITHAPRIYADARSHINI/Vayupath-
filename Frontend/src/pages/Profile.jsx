@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
@@ -82,17 +83,17 @@ export default function ProfilePage() {
     setLoading(true);
     
     // 1. Fetch user account details
-    const fetchUser = fetch("http://localhost:8000/auth/me", {
+    const fetchUser = fetch(`${API_BASE_URL}/auth/me`, {
       headers: { "Authorization": `Bearer ${token}` }
     }).then(res => res.json());
 
     // 2. Fetch health profile
-    const fetchHealth = fetch("http://localhost:8000/api/routes/health-profile", {
+    const fetchHealth = fetch(`${API_BASE_URL}/api/routes/health-profile`, {
       headers: { "Authorization": `Bearer ${token}` }
     }).then(res => res.json());
 
     // 3. Fetch routes history count
-    const fetchHistory = fetch("http://localhost:8000/api/routes/history", {
+    const fetchHistory = fetch(`${API_BASE_URL}/api/routes/history`, {
       headers: { "Authorization": `Bearer ${token}` }
     }).then(res => res.json());
 
@@ -144,7 +145,7 @@ export default function ProfilePage() {
     const token = localStorage.getItem("access_token");
     setSavingAccount(true);
 
-    fetch("http://localhost:8000/auth/me", {
+    fetch(`${API_BASE_URL}/auth/me`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -193,7 +194,7 @@ export default function ProfilePage() {
 
     const token = localStorage.getItem("access_token");
 
-    fetch("http://localhost:8000/api/routes/health-profile", {
+    fetch(`${API_BASE_URL}/api/routes/health-profile`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

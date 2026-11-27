@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Wind, LogOut, ArrowRight, Activity, Navigation, Bell, Sparkles } from "lucide-react";
@@ -52,13 +53,13 @@ function Home() {
 
   useEffect(() => {
     setLoading(true);
-    fetch("http://localhost:8000/api/dashboard/stations")
+    fetch(`${API_BASE_URL}/api/dashboard/stations`)
       .then((res) => res.json())
       .then((data) => {
         if (data.stations && data.stations.length > 0) {
           const primary = data.stations[0]; // Fetch the first live CPCB station
           setStationData(primary);
-          return fetch(`http://localhost:8000/api/dashboard/forecast?station=${encodeURIComponent(primary.name)}`);
+          return fetch(`${API_BASE_URL}/api/dashboard/forecast?station=${encodeURIComponent(primary.name)}`);
         }
       })
       .then((res) => res ? res.json() : null)

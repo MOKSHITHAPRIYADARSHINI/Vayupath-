@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 import React, { useState, useEffect, useRef } from "react";
 import Navbar from "../components/Navbar";
 import { MapContainer, TileLayer, CircleMarker, Polyline, Popup, Tooltip, useMap } from "react-leaflet";
@@ -193,7 +194,7 @@ export default function RoutesPage() {
     }
 
     // Fetch stations list to overlay on map
-    fetch("http://localhost:8000/api/dashboard/stations")
+    fetch(`${API_BASE_URL}/api/dashboard/stations`)
       .then(res => res.json())
       .then(data => {
         if (data.stations) {
@@ -215,7 +216,7 @@ export default function RoutesPage() {
     const token = localStorage.getItem("access_token");
     if (!token) return;
 
-    fetch("http://localhost:8000/api/routes/health-profile", {
+    fetch(`${API_BASE_URL}/api/routes/health-profile`, {
       headers: { "Authorization": `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -231,7 +232,7 @@ export default function RoutesPage() {
     const token = localStorage.getItem("access_token");
     if (!token) return;
 
-    fetch("http://localhost:8000/api/routes/history", {
+    fetch(`${API_BASE_URL}/api/routes/history`, {
       headers: { "Authorization": `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -249,7 +250,7 @@ export default function RoutesPage() {
     if (!token) return;
 
     setSavingProfile(true);
-    fetch("http://localhost:8000/api/routes/health-profile", {
+    fetch(`${API_BASE_URL}/api/routes/health-profile`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -370,7 +371,7 @@ export default function RoutesPage() {
       departure_offset: departureOffset
     };
 
-    fetch("http://localhost:8000/api/routes/search", {
+    fetch(`${API_BASE_URL}/api/routes/search`, {
       method: "POST",
       headers,
       body: JSON.stringify(payload)
@@ -417,7 +418,7 @@ export default function RoutesPage() {
       headers["Authorization"] = `Bearer ${token}`;
     }
 
-    fetch("http://localhost:8000/api/routes/search", {
+    fetch(`${API_BASE_URL}/api/routes/search`, {
       method: "POST",
       headers,
       body: JSON.stringify({

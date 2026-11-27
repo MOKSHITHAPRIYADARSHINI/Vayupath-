@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 import React, { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import AqiMap from "../components/AqiMap";
@@ -68,7 +69,7 @@ export default function Dashboard() {
 
   // 1. Initial Load: Get all stations
   useEffect(() => {
-    fetch("http://localhost:8000/api/dashboard/stations")
+    fetch(`${API_BASE_URL}/api/dashboard/stations`)
       .then((res) => res.json())
       .then((data) => {
         if (data.stations && data.stations.length > 0) {
@@ -88,7 +89,7 @@ export default function Dashboard() {
     if (!selectedStation) return;
     setForecastLoading(true);
 
-    fetch(`http://localhost:8000/api/dashboard/forecast?station=${encodeURIComponent(selectedStation.name)}`)
+    fetch(`${API_BASE_URL}/api/dashboard/forecast?station=${encodeURIComponent(selectedStation.name)}`)
       .then((res) => res.json())
       .then((data) => {
         setWeather(data.weather);

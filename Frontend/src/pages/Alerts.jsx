@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config/api";
 import React, { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import { 
@@ -42,7 +43,7 @@ export default function AlertsPage() {
     }
 
     // 1. Fetch dashboard stations to populate scan dropdown
-    fetch("http://localhost:8000/api/dashboard/stations")
+    fetch(`${API_BASE_URL}/api/dashboard/stations`)
       .then(res => res.json())
       .then(data => {
         if (data.stations && data.stations.length > 0) {
@@ -59,7 +60,7 @@ export default function AlertsPage() {
   useEffect(() => {
     if (selectedStation) {
       setForecastLoading(true);
-      fetch(`http://localhost:8000/api/dashboard/forecast?station=${encodeURIComponent(selectedStation)}`)
+      fetch(`${API_BASE_URL}/api/dashboard/forecast?station=${encodeURIComponent(selectedStation)}`)
         .then(res => res.json())
         .then(data => {
           setStationDetail(data);
@@ -77,7 +78,7 @@ export default function AlertsPage() {
     if (!token) return;
 
     setLoading(true);
-    fetch("http://localhost:8000/api/alerts", {
+    fetch(`${API_BASE_URL}/api/alerts`, {
       headers: { "Authorization": `Bearer ${token}` }
     })
       .then(res => {
@@ -129,7 +130,7 @@ export default function AlertsPage() {
     const token = localStorage.getItem("access_token");
     if (!token) return;
 
-    fetch("http://localhost:8000/api/alerts/check", {
+    fetch(`${API_BASE_URL}/api/alerts/check`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -188,7 +189,7 @@ export default function AlertsPage() {
     const token = localStorage.getItem("access_token");
     if (!token) return;
 
-    fetch(`http://localhost:8000/api/alerts/${alertId}/read`, {
+    fetch(`${API_BASE_URL}/api/alerts/${alertId}/read`, {
       method: "PUT",
       headers: { "Authorization": `Bearer ${token}` }
     })
@@ -207,7 +208,7 @@ export default function AlertsPage() {
 
     if (!window.confirm(language === 'en' ? "Are you sure you want to clear your alerts history feed?" : "क्या आप वाकई अपना अलर्ट इतिहास साफ़ करना चाहते हैं?")) return;
 
-    fetch("http://localhost:8000/api/alerts/clear", {
+    fetch(`${API_BASE_URL}/api/alerts/clear`, {
       method: "DELETE",
       headers: { "Authorization": `Bearer ${token}` }
     })
