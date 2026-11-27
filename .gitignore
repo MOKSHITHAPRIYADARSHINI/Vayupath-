@@ -1,0 +1,64 @@
+# =========================
+# Backend
+# =========================
+
+Backend/venv/
+Backend/.venv/
+Backend/__pycache__/
+Backend/**/*.pyc
+Backend/*.db
+Backend/*.sqlite
+Backend/*.sqlite3
+Backend/.env
+
+
+# =========================
+# Frontend
+# =========================
+
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env
+Frontend/.env.local
+
+
+# =========================
+# Python
+# =========================
+
+__pycache__/
+*.py[cod]
+*.pyo
+
+
+# =========================
+# Environment / Secrets
+# =========================
+
+.env
+.env.*
+!.env.example
+
+
+# =========================
+# IDE
+# =========================
+
+.vscode/
+.idea/
+
+
+# =========================
+# OS
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+# Data
+# =========================
+data/
+
+# Air quality dataset
+delhi_cpcb_hourly*
